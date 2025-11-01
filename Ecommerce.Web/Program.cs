@@ -1,5 +1,7 @@
 
+using ECommerce.Domain.Contracts.seeds;
 using ECommerce.Persistence.Contexts;
+using ECommerce.Persistence.Seeds;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
@@ -21,15 +23,19 @@ namespace Ecommerce.Web
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
 
+            builder.Services.AddScoped<IDataSeeding, DataSeeding>();
 
             var app = builder.Build();
+
+            var Scope = app.Services.CreateScope();
+            var ObjectSeeding = Scope.ServiceProvider.GetRequiredService<IDataSeeding>();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
             }
-
+            ObjectSeeding.DataSeedAsync();
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
