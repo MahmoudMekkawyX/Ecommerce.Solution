@@ -37,8 +37,6 @@ The project demonstrates how to design an online store with layered responsibili
 
 ---
 
-# ⚙️ Setup Instructions  
 
-1. Clone the repository:  
-   ```bash
-   git clone https://github.com/YourUsername/Ecommerce.Soluation.git
+## 👨‍💻 Author  
+Developed by **Mahmoud Essam Mekkawy**  
