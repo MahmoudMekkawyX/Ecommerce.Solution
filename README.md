@@ -39,7 +39,7 @@ The project demonstrates how to design an online store with layered responsibili
 
 # 🚀 How to Run
 
-1. Clone the repository and open `Ecommerce.Solution.sln` in Visual Studio
+1. Clone the repository and open `Ecommerce.Soluation.sln` in Visual Studio (the file name is spelled that way in the repo)
 2. Update the connection string in `Ecommerce.Web/appsettings.json` to point at your SQL Server instance
 3. Apply migrations (`Update-Database` in Package Manager Console, or `dotnet ef database update`)
 4. Set `Ecommerce.Web` as the startup project and run
