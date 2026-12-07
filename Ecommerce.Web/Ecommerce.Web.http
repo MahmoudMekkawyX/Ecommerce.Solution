@@ -1,6 +1,93 @@
 @Ecommerce.Web_HostAddress = http://localhost:5177
+@token = paste-the-token-from-login-here
 
-GET {{Ecommerce.Web_HostAddress}}/weatherforecast/
+### Catalog (paged, filtered, sorted)
+GET {{Ecommerce.Web_HostAddress}}/api/products?pageIndex=1&pageSize=5&sort=priceAsc
+Accept: application/json
+
+### Search the catalog
+GET {{Ecommerce.Web_HostAddress}}/api/products?search=board
+Accept: application/json
+
+### One product
+GET {{Ecommerce.Web_HostAddress}}/api/products/1
+Accept: application/json
+
+### Brands and types
+GET {{Ecommerce.Web_HostAddress}}/api/brands
 Accept: application/json
 
 ###
+GET {{Ecommerce.Web_HostAddress}}/api/types
+Accept: application/json
+
+### Sign in (seeded demo account)
+POST {{Ecommerce.Web_HostAddress}}/api/account/login
+Content-Type: application/json
+
+{
+  "email": "demo@ecommerce.local",
+  "password": "Passw0rd!"
+}
+
+### Create a product (needs the token above)
+POST {{Ecommerce.Web_HostAddress}}/api/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "New Angular Board",
+  "description": "A board created from the .http file",
+  "pictureUrl": "https://picsum.photos/400",
+  "price": 250,
+  "brandId": 1,
+  "typeId": 1
+}
+
+### Build a basket
+POST {{Ecommerce.Web_HostAddress}}/api/basket
+Content-Type: application/json
+
+{
+  "id": "basket-demo-1",
+  "items": [
+    {
+      "productId": 1,
+      "productName": "Angular Speedster Board 2000",
+      "pictureUrl": "https://picsum.photos/200",
+      "price": 200,
+      "quantity": 2
+    }
+  ]
+}
+
+### Read the basket
+GET {{Ecommerce.Web_HostAddress}}/api/basket?id=basket-demo-1
+Accept: application/json
+
+### Delivery methods
+GET {{Ecommerce.Web_HostAddress}}/api/orders/delivery-methods
+Accept: application/json
+
+### Check out
+POST {{Ecommerce.Web_HostAddress}}/api/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "basketId": "basket-demo-1",
+  "deliveryMethodId": 1,
+  "shippingAddress": {
+    "firstName": "Mahmoud",
+    "lastName": "Mekkawy",
+    "street": "1 Test Street",
+    "city": "Cairo",
+    "country": "Egypt",
+    "postalCode": "11511"
+  }
+}
+
+### My orders
+GET {{Ecommerce.Web_HostAddress}}/api/orders
+Authorization: Bearer {{token}}
+Accept: application/json
